@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Argon2id - Seguridad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: #f5f5f5;
+        }
+
+        nav {
+            background: #1a1a2e;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            height: 56px;
+        }
+
+        nav .brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: #a0aec0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #16213e;
+            color: #fff;
+        }
+
+        main {
+            padding: 3rem 2rem;
+        }
+
+        h1 {
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+        }
+
+        #result {
+            margin-top: 1.5rem;
+        }
+
+        #value {
+            margin-top: 0.5rem;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.9rem;
+            background: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        #loading {
+            margin-top: 1rem;
+            color: #718096;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="/" class="brand">Seguridad</a>
+        <a href="/md5">MD5</a>
+        <a href="/Argon2id" class="active">Argon2id</a>
+    </nav>
+    <main>
+        <h1>Formulario Argon2id</h1>
+        <form id="form-argon">
+            <input type="text" id="input-argon" placeholder="Introduce el texto">
+            <button id="btn-submit" type="submit">Enviar</button>
+        </form>
+        <p id="loading">Calculando hash...</p>
+        <h3 id="result">valor encriptado:</h3>
+        <p id="value"></p>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/argon2-browser@1.18.0/dist/argon2-bundled.min.js"></script>
+    <script src="/argon/static/argon2id.js"></script>
+</body>
+
+</html>

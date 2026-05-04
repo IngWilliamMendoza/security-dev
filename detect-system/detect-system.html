@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad en desarrollo</title>
+</head>
+
+<body>
+    <h1>Seguridad en desarrollo</h1>
+    <p>Ejercicios</p>
+
+    <input type="text" id="input-system" placeholder="Introduce el texto">
+
+    <button id="btn-decode">Decodificar</button>
+
+    <h3 id="result"></h3>
+    <h3 id="system"></h3>
+
+    <script src="detect-system.js"></script>
+    <script>
+        const btnDecode = document.getElementById("btn-decode");
+        btnDecode.addEventListener("click", () => {
+            const textDecoded = document.getElementById("input-system").value;
+            const { system, decoded } = identificarYDecodificar(textDecoded);
+            console.log("salida", system, decoded);
+            document.getElementById("result").textContent = decoded;
+            document.getElementById("system").textContent = system;
+        })
+    </script>
+
+</body>
+
+</html>
