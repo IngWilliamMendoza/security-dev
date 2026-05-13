@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" onsubmit="showGreeting()">
+        <h2>Formulario con text content</h2>
+        <input type="text" placeholder="Escribe tu nombre" id="inputTextContent">
+        <button type="submit">Enviar</button>
+    </form>
+
+    <form action="" onsubmit="showGreeting()">
+        <h2>Formulario con innerHTML</h2>
+        <input type="text" placeholder="Escribe tu nombre" id="inputInnerHTML">
+        <button type="submit">Enviar</button>
+    </form>
+
+    <h2>Hola <span id="greetingTextContent"></span></h2>
+    <h2>Hola <span id="greetingInnerHTML"></span></h2>
+</body>
+
+<script>
+    
+    const textContentInput = document.getElementById('inputTextContent');
+    const innerHTMLInput = document.getElementById('inputInnerHTML');
+    const greetingTextContent = document.getElementById('greetingTextContent');
+    const greetingInnerHTML = document.getElementById('greetingInnerHTML');
+
+    function showGreeting() {
+        if (!!textContentInput.value) {
+            greetingTextContent.textContent = textContentInput.value;
+        }
+
+        if (!!innerHTMLInput.value) {
+            greetingInnerHTML.innerHTML = innerHTMLInput.value;
+        }    
+    }
+</script>
+
+<!--
+  <img src=x onerror="alert('XSS')">
+  <svg onload="alert('XSS')">
+  <body onload="alert('XSS')">
+
+  NO funciona (bloqueado por el browser):
+  <script>alert("XSS attack!")</script>
+-->
+
+</html>
